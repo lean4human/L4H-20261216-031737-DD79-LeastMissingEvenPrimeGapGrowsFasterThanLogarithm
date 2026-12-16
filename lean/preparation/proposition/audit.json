@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时 Lean 取下标 1 与 0，得到 3−2=1。n=2 时得到 5−3=2。两次取值定位了前缀起点。",
+      "clause": "prime_gap",
+      "conclusion": "Lean 的自然数减法在被减数严格较大时等于通常的整数差，因此等号右边的 t 对应原文的实际间隔。",
+      "definitions": "Nat.nth Nat.Prime 按递增顺序从下标零枚举素数。用后一个素数减去前一个得到相邻素数间隔。",
+      "dependencies": "此处用到素数无穷性、递增枚举和自然数减法。相邻性由连续的两个枚举下标给出。",
+      "hypotheses": "存在量词内的 0 < n 保证 n−1 是实际前驱。素数无限保证这两个下标都对应素数，递增性保证差值为正。",
+      "nonvacuity": "素数序列无穷且严格递增，每个正下标都产生一个相邻素数对。存在判断涉及真实间隔。",
+      "quantifiers": "对每个正整数 n，零基第 n 项和第 n−1 项分别是一基第 n+1 项和第 n 项。这个换算逐项成立。",
+      "scope_and_credit": "间隔来自埃尔德什文中的 d_n。冻结式采用 Mathlib 的零基枚举，稿件保留一基记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=2 时有 1 和 2 两个间隔，所以最小缺失正偶数为 4。这个例子能检出漏算右端点的写法。",
+      "clause": "inclusive_cutoff",
+      "conclusion": "取值集合正好由 d₁ 到 dₓ 给出。这个集合可因重复间隔而少于 x 个元素。",
+      "definitions": "0 < n 与 n ≤ x 合取，得到恰有 x 个下标的一基初始段。上端点的单位是间隔下标。",
+      "dependencies": "一基下标 n 对应上游零基间隔下标 k=n−1。上游取 k≤x 时比冻结式多计一个间隔，平移一个截点后前缀相等。",
+      "hypotheses": "x 与 n 都在自然数域。对 x≥1，截点包含 n=x，且计算最后一个间隔会使用第 x+1 个素数。",
+      "nonvacuity": "x≥1 时下标 1 为有效下标。即使其中的间隔 1 不是偶数，它仍是前缀里最早的间隔。",
+      "quantifiers": "给定 x 与 t 时，存在量词遍历从 1 到 x 的整数下标。只有找到其中一个等于 t 的间隔才排除 t。",
+      "scope_and_credit": "原论文第 80 页式（12）后的扫描字形为 n≤x。Bloom 的第 853 题和双语题面也使用包含右端点的截法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若允许 0，它从未出现在严格递增的素数间隔中，会使最小值恒为 0。若纳入正奇数，3 永久缺失，使最小缺失值至多为 3。",
+      "clause": "positive_even_candidates",
+      "conclusion": "所有大于 3 的素数均为奇数，且 3 也是奇素数。首对产生间隔 1，此后相邻素数的差均为正偶数。",
+      "definitions": "模 2 余数为零表明 t 是 2 的倍数。严格正性将候选域固定为 2、4、6 等正偶整数。",
+      "dependencies": "模运算只作用于候选 t，当前缀含起始间隔 1 时仍按相同规则判断每个正偶数是否出现。",
+      "hypotheses": "t 的自然数类型排除负数。额外的 0 < t 排除同样满足整除条件的零，因此零不会成为最小值。",
+      "nonvacuity": "用 2、4、…、2(x+1) 构造 x+1 个互异正偶候选。前缀至多有 x 个不同值，至少留下一项缺失。",
+      "quantifiers": "每个截点都在自然数 t 中逐一判断正性与偶性，缺失判定只参与这些候选的最小值。",
+      "scope_and_credit": "原文只写 smallest integer。Bloom 的索引明确说明偶性是必要的约定，Kalogeropoulos 的 A390769 使用正偶项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 x=0 时存在量词没有合格下标，所以内部最小值为 2。x=3 时前缀为 1、2、2，最小缺失值为 4。",
+      "clause": "least_missing_gap",
+      "conclusion": "r(x) 属于缺失集合，而且每个小于 r(x) 的正偶数都在此前缀中出现。两点共同唯一刻画 r(x)。",
+      "definitions": "自然数的非空子集有最小元，其 sInf 等于该最小元。集合谓词同时表达正偶条件和整段缺失。",
+      "dependencies": "有限性来自 1≤n≤x。良序性把非空的缺失集转为最小元，无需预先断言任意给定的偶数将来会出现。",
+      "hypotheses": "对任意 x，包括 x=0，前缀有限，因此其中间隔值的集合有限。正偶数集合无限，所以取下确界的集合非空。",
+      "nonvacuity": "将前缀中所有值与 0 一起取最大值得 M，则 2(M+1) 严格大于 M，是每个截点的显式缺失见证。",
+      "quantifiers": "先固定 x，再对每个候选 t 否定有限前缀中的存在命题。只要有一个有效下标出现了 t，它就退出候选集。",
+      "scope_and_credit": "这里核对的是作者定义中的最小未出现值。OEIS 的有限例子可核对前缀和取最小规则。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 将对数和除法总定义，所以 x=0、1 也有项值。自然数 atTop 只看充分大的截点，这两个位置不改变结论。",
+      "clause": "real_log_quotient",
+      "conclusion": "Lean 表达的商与题面从 x=2 起逐项相同，大小比较可等价地乘以严格为正的自然对数。",
+      "definitions": "显式强制转换把 r(x) 和 x 送入实数。Real.log 取实数自变量的自然对数，斜杠为实数除法。",
+      "dependencies": "正性来自实数自然对数在 1 处为零且在正半轴严格递增。有限首项对 atTop 的无影响来自尾段定义。",
+      "hypotheses": "对 x≥2，实数强制转换后 x>1，因此 Real.log (x : ℝ)>0，除法在通常意义下有定义。",
+      "nonvacuity": "所有 x≥2 都有正实数分母，且分子至少为 2。在 x=2 时商为 4 除以 2 的自然对数。",
+      "quantifiers": "公式的自变量 x 仍遍历自然数。对每个 x≥2，分子与分母都在实数域计算。",
+      "scope_and_credit": "分母充当埃尔德什所述 log x 的增长标尺。双语假设明确底数采用自然对数，并写出常规定义域的起点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "否定给出某个固定实数阈值，并在任意晚的尾段中找到低于它的商。单个有限下标的失败不构成该否定。",
+      "clause": "divergence_to_positive_infinity",
+      "conclusion": "对每个固定正倍数，最终每个截点的前缀都已覆盖不超过该倍数乘自然对数的正偶间隔。这与最小缺失值严格超过相应界等价。",
+      "definitions": "第一个 atTop 是自然数下标的尾段滤子，第二个是实数有序上尾的滤子。Tendsto 表达商最终进入每个上尾。",
+      "dependencies": "与上游零基截点的极限等价用到 x 移至 x+1 后仍遍历整条尾段，以及 log(x+1) 除以 log x 趋于 1。",
+      "hypotheses": "可令尾段起点 N 至少为 2，因此阈值条件可乘以正的自然对数。命题对素数序列不加入未证的额外假设。",
+      "nonvacuity": "自然数尾段总有元素。若某个正偶间隔永久缺失，r(x) 会被该间隔一致控制，正无穷极限即被否定。",
+      "quantifiers": "对每个实数阈值 B，存在自然数 N，使所有 x≥N 的 r(x) 除以自然对数都至少为 B。取 B+1 可得严格超越 B。",
+      "scope_and_credit": "本条对应埃尔德什在印刷第 80 页预期的商趋于无穷，以及固定上游声明 erdos_853.parts.ii 的方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ed80e29be764f747ae37b1595c34e3b8d069a76f8772bd7c42a3d88916854d5",
+  "repository": "lean4human/L4H-20261216-031737-DD79-LeastMissingEvenPrimeGapGrowsFasterThanLogarithm",
+  "reviewer_operation": "site-review-OHgi2cnYnjd91NhQO2MkgF9pfqp3p2KZl1vxBggDL7U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "以原论文的扫描页确定包含右端点的 n≤x，以 Bloom 的附注与 Kalogeropoulos 的数列确定正偶候选。对原文的第 n 个间隔，Lean 取零基第 n 项减第 n−1 项，并在 1≤n≤x 内否定出现。有限前缀给出非空缺失集，良序性给出最小元。自然对数从 x≥2 为正，实数 atTop 对应正无穷。固定上游以 k≥0 表示间隔 d_{k+1}，所以其截点 x 对应冻结式截点 x+1。对 x≥2，0≤log(x+1)−log x=log(1+1/x)≤1/x，故相邻截点的对数比趋于 1，乘以该正因子保留商趋于正无穷的充要条件。证明和否证冻结目标都回答原文这一个增长率问题。",
+  "source_digest": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311",
+  "target_id": "proposition"
+}

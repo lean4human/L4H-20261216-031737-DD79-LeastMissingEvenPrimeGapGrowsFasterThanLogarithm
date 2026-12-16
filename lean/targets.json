@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "431cad6121eb5f8088047a8e78cf1fa734c8bd18a273ceca0a84e348f981a6e6",
-      "source": {
-        "revision": "2975ff061716df7b32b8850b4ca3ed2a38a76b1a",
-        "path": "README.md",
-        "sha256": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 5, printed p. 80 (PDF page 7), the paragraph after equation (12), beginning “Denote by” and containing the expectation of growth faster than the logarithm.",
-        "prior_credit": "Paul Erdős posed the conjecture. Thomas F. Bloom’s index explicitly supplies the even gap convention, and Giorgos Kalogeropoulos’s OEIS entry gives the positive even formulation and finite examples."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $x$, let $r(x)$ be the least positive even integer $t$ that does not occur among the first $x$ consecutive prime gaps $d_1,\\ldots,d_x$. Is it true that\n$$\\lim_{x\\to\\infty}\\frac{r(x)}{\\log x}=+\\infty?$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于最小未出现的正偶素数间隔超对数增长的猜想",
           "value": "把猜想固定成闭合命题，检验对自然对数的任意固定正倍数，从某个下标起，所有不超过该界的正偶间隔是否已在对应的有限前缀内出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "x=1 时首个间隔为 1，最小缺失正偶数为 2。x=2 时纳入间隔 2，最小缺失正偶数为 4。x=0、1 的总定义商值不影响尾段。",
+        "correspondence": {
+          "conclusion": "任给实数阈值，所有充分大的整数截点处，最小缺失间隔除以自然对数都超过该阈值。",
+          "correspondence": "一基间隔下标 n 映射到零基素数下标 n−1 和 n。自然数最小缺失值经强制转换进入实数商，两个 atTop 给出整数自变量和实数上尾。",
+          "definitions": "素数按升序一基编号，间隔是相邻两项的差。r(x) 是从第 1 个到第 x 个间隔中未出现的最小正偶数。",
+          "hypotheses": "截点 x 沿正整数增长。Bloom 的第 853 题附注明确偶数约定，OEIS A390769 用正偶数。实数商从 x≥2 起按通常定义解释。",
+          "reviewer": "site-review-OHgi2cnYnjd91NhQO2MkgF9pfqp3p2KZl1vxBggDL7U",
+          "scope": "DD79 对应第 853 题的超对数增长问。上游零基间隔从 0 数至 x，冻结稿一基间隔从 1 数至 x。两种前缀通过移动一个截点对应，极限等价。",
+          "source_statement": "保罗·埃尔德什 1985 年论文第 5 节印刷第 80 页（PDF 第 7 页）式（12）后的段落定义 r(x)，并写道 “I would expect that r(x)/log x → ∞.”"
+        },
+        "dependencies": "目标使用 Mathlib 的 Nat.nth、自然数 sInf、Real.log 和 Filter.Tendsto。上游零基对应来自固定版本 primeGap 的显式定义，背景文献的 Ramsey 界不参与目标。",
+        "domains": "x、n、t 和缺失最小值属于自然数。分子与对数输入被转换到实数，商及其上尾阈值均为实数。",
+        "evidence": {
+          "audit_sha256": "ff823ac62964c28c38c7e8948e2968b27800e7dd48d63562c97bd09963b505eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ed80e29be764f747ae37b1595c34e3b8d069a76f8772bd7c42a3d88916854d5"
+        },
+        "nonvacuity": "每个截点的至多 x 个间隔值不能占满前 x+1 个正偶数，因此缺失集非空且自然数良序保证实际达到最小值。",
+        "preparer": "site-publication-2975ff061716df7b32b8850b4ca3ed2a38a76b1a",
+        "reviewer": "site-review-OHgi2cnYnjd91NhQO2MkgF9pfqp3p2KZl1vxBggDL7U",
+        "source_sha256": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311",
+        "target_digest": "431cad6121eb5f8088047a8e78cf1fa734c8bd18a273ceca0a84e348f981a6e6"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed p. 80 (PDF page 7), the paragraph after equation (12), beginning “Denote by” and containing the expectation of growth faster than the logarithm.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. Thomas F. Bloom’s index explicitly supplies the even gap convention, and Giorgos Kalogeropoulos’s OEIS entry gives the positive even formulation and finite examples.",
+        "revision": "2975ff061716df7b32b8850b4ca3ed2a38a76b1a",
+        "sha256": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311"
+      },
+      "state": "ready",
+      "target_digest": "431cad6121eb5f8088047a8e78cf1fa734c8bd18a273ceca0a84e348f981a6e6"
     }
   }
 }
