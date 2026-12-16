@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$p_1=2,p_2=3,p_3=5,\\ldots$ and define $d_n=p_{n+1}-p_n$ for $n\\ge 1$",
+      "id": "prime_gap",
+      "lean_fragment": "Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff is the gap index $1\\le n\\le x$.",
+      "id": "inclusive_cutoff",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧ n ≤ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "最小正偶整数 $t$",
+      "id": "positive_even_candidates",
+      "lean_fragment": "0 < t ∧ t % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least positive even integer $t$ that does not occur among the first $x$ consecutive prime gaps $d_1,\\ldots,d_x$",
+      "id": "least_missing_gap",
+      "lean_fragment": "sInf {t : ℕ | 0 < t ∧ t % 2 = 0 ∧\n      ¬ (∃ n : ℕ, 0 < n ∧ n ≤ x ∧\n        Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1) = t)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\log$ 是自然对数，当 $x\\ge 2$ 时在 $\\mathbb{R}$ 中取商。",
+      "id": "real_log_quotient",
+      "lean_fragment": "(r x : ℝ) / Real.log (x : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{x\\to\\infty}\\frac{r(x)}{\\log x}=+\\infty?$$",
+      "id": "divergence_to_positive_infinity",
+      "lean_fragment": "Filter.Tendsto (fun x : ℕ => (r x : ℝ) / Real.log (x : ℝ))\n    Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2975ff061716df7b32b8850b4ca3ed2a38a76b1a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the cutoff by gap index and expresses the real quotient tending to positive infinity. A proof of the statement would establish eventual coverage at every fixed logarithmic scale. A proof of its negation would give a fixed scale with a missing positive even gap at arbitrarily large cutoffs.",
+      "credit": "Paul Erdős posed the conjecture in his 1985 paper. Thomas F. Bloom recorded the even gap convention in the Erdős Problems index, and Giorgos Kalogeropoulos recorded the positive even sequence and its finite examples in the OEIS.",
+      "motivation": "The conjecture asks how quickly the initial sequence of consecutive prime gaps covers the small positive even numbers. It asks whether, for each fixed positive multiple of the natural logarithm, all gaps up to that multiple have appeared by every sufficiently large cutoff.",
+      "statement": "For each positive integer $x$, let $r(x)$ be the least positive even integer $t$ that does not occur among the first $x$ consecutive prime gaps $d_1,\\ldots,d_x$. Is it true that\n$$\\lim_{x\\to\\infty}\\frac{r(x)}{\\log x}=+\\infty?$$",
+      "title": "Erdős’s conjecture on superlogarithmic growth of the least missing even prime gap"
+    },
+    "zh": {
+      "contribution": "Lean 陈述按间隔下标固定前缀，并把实数商趋于正无穷表述为闭合命题。证明会确立每个固定对数尺度上的最终覆盖。否证会给出一个固定尺度，使任意晚处仍有截点缺失该尺度内的正偶间隔。",
+      "credit": "保罗·埃尔德什在 1985 年论文中提出猜想。Thomas F. Bloom 在 Erdős Problems 索引说明偶间隔约定，Giorgos Kalogeropoulos 在 OEIS 登记相应的正偶数列和有限例子。",
+      "motivation": "这个猜想问，相邻素数间隔的有限前缀能多快覆盖较小的正偶数。对自然对数的任意固定正倍数，是否存在一个起点，使往后每个截点的前缀都覆盖该界以内的正偶间隔？",
+      "statement": "对每个正整数 $x$，记 $r(x)$ 为未在前 $x$ 个相邻素数间隔 $d_1,\\ldots,d_x$ 中出现的最小正偶整数 $t$。是否有\n$$\\lim_{x\\to\\infty}\\frac{r(x)}{\\log x}=+\\infty?$$",
+      "title": "埃尔德什关于最小未出现的正偶素数间隔超对数增长的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-031737-DD79-LeastMissingEvenPrimeGapGrowsFasterThanLogarithm",
+  "review_scope": {
+    "boundary_cases": "x=1 时首个间隔为 1，最小缺失正偶数为 2。x=2 时纳入间隔 2，最小缺失正偶数为 4。x=0、1 的总定义商值不影响尾段。",
+    "correspondence": {
+      "conclusion": "任给实数阈值，所有充分大的整数截点处，最小缺失间隔除以自然对数都超过该阈值。",
+      "correspondence": "一基间隔下标 n 映射到零基素数下标 n−1 和 n。自然数最小缺失值经强制转换进入实数商，两个 atTop 给出整数自变量和实数上尾。",
+      "definitions": "素数按升序一基编号，间隔是相邻两项的差。r(x) 是从第 1 个到第 x 个间隔中未出现的最小正偶数。",
+      "hypotheses": "截点 x 沿正整数增长。Bloom 的第 853 题附注明确偶数约定，OEIS A390769 用正偶数。实数商从 x≥2 起按通常定义解释。",
+      "reviewer": "site-review-OHgi2cnYnjd91NhQO2MkgF9pfqp3p2KZl1vxBggDL7U",
+      "scope": "DD79 对应第 853 题的超对数增长问。上游零基间隔从 0 数至 x，冻结稿一基间隔从 1 数至 x。两种前缀通过移动一个截点对应，极限等价。",
+      "source_statement": "保罗·埃尔德什 1985 年论文第 5 节印刷第 80 页（PDF 第 7 页）式（12）后的段落定义 r(x)，并写道 “I would expect that r(x)/log x → ∞.”"
+    },
+    "dependencies": "目标使用 Mathlib 的 Nat.nth、自然数 sInf、Real.log 和 Filter.Tendsto。上游零基对应来自固定版本 primeGap 的显式定义，背景文献的 Ramsey 界不参与目标。",
+    "domains": "x、n、t 和缺失最小值属于自然数。分子与对数输入被转换到实数，商及其上尾阈值均为实数。",
+    "nonvacuity": "每个截点的至多 x 个间隔值不能占满前 x+1 个正偶数，因此缺失集非空且自然数良序保证实际达到最小值。",
+    "preparer": "site-publication-2975ff061716df7b32b8850b4ca3ed2a38a76b1a",
+    "reviewer": "site-review-OHgi2cnYnjd91NhQO2MkgF9pfqp3p2KZl1vxBggDL7U",
+    "source_sha256": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311",
+    "target_digest": "431cad6121eb5f8088047a8e78cf1fa734c8bd18a273ceca0a84e348f981a6e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 5, printed p. 80 (PDF page 7), the paragraph after equation (12), beginning “Denote by” and containing the expectation of growth faster than the logarithm.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. Thomas F. Bloom’s index explicitly supplies the even gap convention, and Giorgos Kalogeropoulos’s OEIS entry gives the positive even formulation and finite examples.",
+    "revision": "2975ff061716df7b32b8850b4ca3ed2a38a76b1a",
+    "sha256": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311"
+  },
+  "source_digest": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311",
+  "sources": {
+    "README.md": {
+      "sha256": "e91225a9da48a8769e5bf7a39f9e84fc6c5ee3787a1e8c72292c62374623b311"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let r : ℕ → ℕ := fun x =>\n    sInf {t : ℕ | 0 < t ∧ t % 2 = 0 ∧\n      ¬ (∃ n : ℕ, 0 < n ∧ n ≤ x ∧\n        Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1) = t)}\n  Filter.Tendsto (fun x : ℕ => (r x : ℝ) / Real.log (x : ℝ))\n    Filter.atTop Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "431cad6121eb5f8088047a8e78cf1fa734c8bd18a273ceca0a84e348f981a6e6"
+  },
+  "target_id": "proposition"
+}
