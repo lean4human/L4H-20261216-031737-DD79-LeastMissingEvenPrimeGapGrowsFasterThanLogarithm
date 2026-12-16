@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-031737-DD79-LeastMissingEvenPrimeGapGrowsFasterThanLogarithm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "431cad6121eb5f8088047a8e78cf1fa734c8bd18a273ceca0a84e348f981a6e6",
+      "source": {
+        "revision": "b6f88aaba2bfd6c0eea08aad1e17a2325cb9de38",
+        "path": "README.md",
+        "sha256": "043b29b8e89bbd4461889936b404798e697431d789c93f33cf0c3363ba6178cd",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed p. 80 (PDF page 7), the paragraph after equation (12), beginning “Denote by” and containing the expectation of growth faster than the logarithm.",
+        "prior_credit": "Paul Erdős posed the conjecture. Thomas F. Bloom’s index explicitly supplies the even gap convention, and Giorgos Kalogeropoulos’s OEIS entry gives the positive even formulation and finite examples."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $x$, let $r(x)$ be the least positive even integer $t$ that does not occur among the first $x$ consecutive prime gaps $d_1,\\ldots,d_x$. Is it true that\n$$\\lim_{x\\to\\infty}\\frac{r(x)}{\\log x}=+\\infty?$$",
+          "title": "Erdős’s conjecture on superlogarithmic growth of the least missing even prime gap",
+          "value": "A closed proposition tests whether every positive even gap up to any fixed multiple of the natural logarithm has occurred by the given gap index, eventually for all indices."
+        },
+        "zh": {
+          "statement": "对每个正整数 $x$，记 $r(x)$ 为未在前 $x$ 个相邻素数间隔 $d_1,\\ldots,d_x$ 中出现的最小正偶整数 $t$。是否有\n$$\\lim_{x\\to\\infty}\\frac{r(x)}{\\log x}=+\\infty?$$",
+          "title": "埃尔德什关于最小未出现的正偶素数间隔超对数增长的猜想",
+          "value": "把猜想固定成闭合命题，检验对自然对数的任意固定正倍数，从某个下标起，所有不超过该界的正偶间隔是否已在对应的有限前缀内出现。"
+        }
+      }
+    }
+  }
 }
